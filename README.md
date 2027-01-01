@@ -1,19 +1,17 @@
 # Recall
 
-**Fund a list once. Let each person find and claim their share.**
+A passenger can book a flight without a crypto wallet. With Recall, the airline can set aside compensation using the email address the passenger already gave them.
 
 [Open Recall](https://recall-payouts.glowingbook256.chatgpt.site/) · [Organizer dashboard](https://recall-payouts.glowingbook256.chatgpt.site/organizer) · [Verify a payout](#follow-one-payout) · [How to run](#how-to-run) · [Tests](#tests)
 
-A passenger booked a flight with an email address. Why should they need a wallet address on file before the airline can set aside compensation?
-
-Recall lets an organizer reserve XLM for an approved list on Stellar. A recipient can verify their booking email, find outstanding payouts across participating campaigns, and choose a receiving wallet when they claim. The organizer can see exactly how much was paid, outstanding or returned.
+The organizer funds one list on Stellar. Each person can check what they’re owed before connecting a wallet, then claim their share once. The organizer can see which payments went through and how much remains.
 
 **Stellar Hacks: Full Orbit · Stellar Testnet · MIT**
 Testnet XLM has no cash value. Use fictional records and disposable Testnet accounts.
 
 [![Recall landing page with a 420 XLM illustrative flight payout split three ways](docs/judges/landing-1440.png)](https://recall-payouts.glowingbook256.chatgpt.site/)
 
-## Start here
+## Try it
 
 | What you have | What to try | What to look for |
 | --- | --- | --- |
@@ -23,7 +21,7 @@ Testnet XLM has no cash value. Use fictional records and disposable Testnet acco
 
 ## Follow one payout
 
-On January 1, 2027, an organizer funded **0.0100001 XLM**. A recipient in a separate browser session claimed it 30 seconds later. This amount exercises all seven decimal places. The organizer signed back in, refreshed the ledger and exported the result.
+On January 1, 2027, I tested a reimbursement of 0.0100001 XLM. That last digit matters. It’s one stroop, the smallest unit of XLM. A recipient in a separate browser session claimed the payout 30 seconds after funding. When the organizer signed back in, the exported report accounted for every stroop.
 
 | Event | UTC | Stellar Testnet | Evidence |
 | --- | --- | --- | --- |
@@ -37,15 +35,19 @@ On January 1, 2027, an organizer funded **0.0100001 XLM**. A recipient in a sepa
 
 The run used real Testnet calls, hosted APIs and disposable accounts through an automated wallet adapter. The [saved Horizon summary](docs/judges/horizon.json) preserves the transaction IDs and times if Testnet history resets. Native wallet prompts and physical touch were outside this run.
 
-**Email discovery was tested separately.** On December 31, [Campaign A](https://horizon-testnet.stellar.org/transactions/65639fe92dc7a9a0f6aa1e68da7c3b99fa7d1fb39e09a36173f3da2e69f8f46e) and [campaign B](https://horizon-testnet.stellar.org/transactions/2f9c6e8bf3ea06c2ee895be0e4056e36547219750b79c22d13f797147b6389c3) each funded 0.01 XLM for one controlled mailbox. A real email code revealed both before wallet connection. After [one claim](https://horizon-testnet.stellar.org/transactions/9c2aa6a90a79c985004f7a48953f9c370ee5f89b879e9d2436a9af2b1c97c103), the results fell from 0.02 to 0.01 XLM. One message landed in spam. We did not repeat live delivery during the dashboard release.
+### What if someone loses the link?
 
-## Who needs this?
+On December 31, I tested two payouts to the same email address. [Campaign A](https://horizon-testnet.stellar.org/transactions/65639fe92dc7a9a0f6aa1e68da7c3b99fa7d1fb39e09a36173f3da2e69f8f46e) and [campaign B](https://horizon-testnet.stellar.org/transactions/2f9c6e8bf3ea06c2ee895be0e4056e36547219750b79c22d13f797147b6389c3) each set aside 0.01 XLM. Entering the code from a real inbox revealed both payments before I connected a wallet. After [one claim](https://horizon-testnet.stellar.org/transactions/9c2aa6a90a79c985004f7a48953f9c370ee5f89b879e9d2436a9af2b1c97c103), only 0.01 XLM remained.
 
-An event operator may have orders from multiple ticket sellers. A finance team may have approved expenses for contractors who have never shared a Stellar address. Both teams need a way to reserve funds, tell each recipient what they can collect and account for the remainder.
+One code landed in spam. I haven’t repeated the live delivery test since the dashboard release.
 
-Recall fits **approved payouts that need a separate claim process**. Where a merchant can automatically refund the original payment method, that is usually simpler. Recall does not reverse card charges or decide who is legally owed money. The organizer supplies the records, chooses the qualifying status and remains responsible for corrections and missed claims.
+## When would someone use Recall?
 
-The key design choice is to separate **eligibility at funding** from **wallet selection at collection**. One campaign link can be distributed to the entire list. The link alone cannot redirect a payment.
+Imagine an event gets cancelled. Two ticket sellers send the organizer separate spreadsheets. Some buyers already have Stellar wallets. Others only gave the seller an email address. The organizer needs to pay both groups and know how much is still owed the next morning.
+
+The organizer combines the records, selects the status that qualifies for payment and funds the approved rows. They can share one link with everyone because the link alone can’t release funds. A finance team can follow the same steps for approved expenses.
+
+If a seller can refund the original payment method automatically, that’s usually easier. Recall is for cases where someone needs to collect a separate payment. The organizer still decides who qualifies and handles mistakes or missed claims.
 
 | Recipient route | How eligibility is established | Who authorizes collection |
 | --- | --- | --- |
@@ -86,7 +88,7 @@ TravelDesk,AX-102,REPLACE_WITH_OTHER_PUBLIC_ADDRESS,0.02,rebooked
 
 To try email discovery, use `booking_email` instead of `recipient_address` and a test inbox you control. Fund an approved row, then open **Find my claim** in another browser and request a code. Each code expires after ten minutes. A wallet is only required at collection. The organizer must notify recipients separately.
 
-## How Stellar enforces the payout
+## What the contracts do
 
 ```mermaid
 flowchart LR
