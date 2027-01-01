@@ -2,9 +2,9 @@
 
 <h1>Recall</h1>
 
-Fund one list on Stellar. Let each person find and claim their share.
+Refunds, reimbursements and other group payouts on Stellar Testnet.
 
-[![Recall landing page with a 420 XLM illustrative flight payout split three ways](docs/judges/landing-1440.png)](https://recall-payouts.glowingbook256.chatgpt.site/)
+[![Recall splits a funded 420 XLM into individual claims of 120, 200 and 100 XLM](docs/judges/recall-payouts.png)](https://recall-payouts.glowingbook256.chatgpt.site/)
 
 [![Recall CI](https://github.com/africtoby/recall/actions/workflows/ci.yml/badge.svg)](https://github.com/africtoby/recall/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/open-Recall-544aff?style=flat&labelColor=171831)](https://recall-payouts.glowingbook256.chatgpt.site/)
@@ -16,9 +16,9 @@ Fund one list on Stellar. Let each person find and claim their share.
 
 </div>
 
-A passenger can book a flight without a crypto wallet. With Recall, the airline can set aside compensation using the email address the passenger already gave them.
+**Recall helps organizations pay people what they’re owed.** A team can approve a list of refunds, reimbursements or compensation payments before it knows everyone’s wallet address. It funds the total once and shares one claim link.
 
-The passenger verifies that address to see what they’re owed. They only need a wallet when they collect. Meanwhile, the organizer can track payments and see exactly how much is left.
+Each person can claim only the amount assigned to them. If the team used their email, they can verify that address to find outstanding payouts across campaigns before connecting a wallet. The organizer can see what’s been paid, follow up on open claims and recover unclaimed funds after the deadline.
 
 > Built for Stellar Hacks: Full Orbit. Testnet XLM has no cash value. Use fictional records and disposable Testnet accounts.
 
@@ -54,19 +54,35 @@ One code landed in spam. I haven’t repeated the live delivery test since the d
 
 ## When would someone use Recall?
 
-Imagine an event gets cancelled. Two ticket sellers send the organizer separate spreadsheets. Some buyers already have Stellar wallets. Others only gave the seller an email address. The organizer needs to pay both groups and know how much is still owed the next morning.
+If you can reverse a charge to the original payment method, that’s usually the simplest way to refund a customer. Recall handles **separate payouts**. For example, a team may owe people money even though they never paid the team in the first place.
 
-The organizer combines the records, selects the status that qualifies for payment and funds the approved rows. They can share one link with everyone because the link alone can’t release funds. A finance team can follow the same steps for approved expenses.
+| Situation | What the organizer checks before funding |
+| --- | --- |
+| Expense reimbursement | Which receipts did finance approve, and how much should each person get back? |
+| Cancelled event | Which ticket holders still need a refund after the sellers process theirs? |
+| Presale refund | Which contributors qualify for a full or partial return? |
+| Travel disruption | Which customers qualify for compensation beyond the ticket refund? |
 
-If a seller can refund the original payment method automatically, that’s usually easier. Recall is for cases where someone needs to collect a separate payment. The organizer still decides who qualifies and handles mistakes or missed claims.
+## How does Recall know who qualifies?
+
+The organization decides who qualifies and how much each person gets. Recall uses the records it supplies. It can’t check an outside purchase, approve a receipt or discover a refund that the organization hasn’t funded.
+
+1. **Bring the records.** Paste spreadsheet rows or upload a CSV with a source, a unique reference within that source, a recipient identifier and an XLM amount. Include a status if the list still contains pending or excluded records.
+2. **Choose the eligible status in Recall.** For example, select `approved` to leave out `pending` rows. If the list is already approved, omit the status column. Review the count and total before signing.
+3. **Fund and share.** The organizer funds the selected payouts and tells recipients where to claim. Having the link alone gives nobody permission to withdraw.
+4. **Reconcile.** Download a campaign CSV for funded, paid, outstanding and returned totals, or an allocation CSV for individual amounts and claim statuses. These reports show what happened after funding.
+
+The template calls the source `seller_id` and the reference `order_id`. For reimbursements, those can be a department and an expense report ID. The `booking_email` column accepts the recipient’s email for any use case.
+
+### How does someone prove the payout is theirs?
 
 | Recipient route | How eligibility is established | Who authorizes collection |
 | --- | --- | --- |
 | Direct wallet | Organizer lists a Stellar public address | The recorded wallet |
 | Recall pass | Organizer lists the recipient’s public Recall ID | The pass holder authorizes a destination and the receiving wallet signs |
-| Booking email | Organizer supplies an approved email row and the service creates a separate identifier for it | The email service verifies the code and signs a destination-bound proof, then the receiving wallet signs |
+| Email | Organizer supplies an approved email row and the service creates a separate identifier for it | The email service verifies the code and signs a destination-bound proof, then the receiving wallet signs |
 
-Email lookup only finds active Recall payouts funded for that address. A passenger cannot discover an unrelated airline booking, wallet-only allocation or pass-only payment by typing an email.
+Email lookup only finds active Recall payouts funded for that address. Wallet and pass allocations require their own identifiers.
 
 ## How to run
 
@@ -93,8 +109,8 @@ Open [127.0.0.1:3485](http://127.0.0.1:3485) and choose **Try example**. Stop wi
 
 ```csv
 seller_id,order_id,recipient_address,amount_xlm,status
-TravelDesk,AX-101,REPLACE_WITH_RECIPIENT_PUBLIC_ADDRESS,0.01,approved
-TravelDesk,AX-102,REPLACE_WITH_OTHER_PUBLIC_ADDRESS,0.02,rebooked
+Finance,EXP-101,REPLACE_WITH_RECIPIENT_PUBLIC_ADDRESS,0.01,approved
+Finance,EXP-102,REPLACE_WITH_OTHER_PUBLIC_ADDRESS,0.02,pending
 ```
 
 To try email discovery, use `booking_email` instead of `recipient_address` and a test inbox you control. Fund an approved row, then open **Find my claim** in another browser and request a code. Each code expires after ten minutes. A wallet is only required at collection. The organizer must notify recipients separately.
@@ -158,7 +174,7 @@ For Rust, use the [pinned toolchain](app-workspace/rust-toolchain.toml) and Stel
 
 - Up to 10 eligible entries per campaign, a 24-hour claim window and Testnet XLM only. Signing accounts cover fees. No automatic bank, airline or ticketing integration.
 - A verified wallet proves control of a key. A verified inbox proves access to that inbox. Neither establishes a legal identity. Shared mailboxes, leaked passes and incorrect source records need an organizer-led resolution process.
-- Email claims trust the service to protect signing material. The application keeps raw booking emails off the ledger. Wallet addresses and amounts are public.
+- Email claims trust the service to protect signing material. The application keeps raw email addresses off the ledger. Wallet addresses and amounts are public.
 - Live expiry recovery, real-device wallet prompts and independent production security review remain outstanding. The hosted walkthrough logged an inline-script content security warning. The tested flows completed.
 - Next priorities are larger batches, reliable recipient notifications and lower-friction wallet onboarding.
 
