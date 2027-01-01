@@ -1,0 +1,24 @@
+{
+    "name":  "Northlight invalid import fixture",
+    "rows":  [
+                 {
+                     "amount_xlm":  "20",
+                     "seller_id":  "Venue",
+                     "recipient_address":  "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                     "order_id":  "V-01"
+                 },
+                 {
+                     "amount_xlm":  "50",
+                     "seller_id":  "Venue",
+                     "recipient_address":  "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                     "order_id":  "V-01"
+                 },
+                 {
+                     "amount_xlm":  "1.00000001",
+                     "seller_id":  "Partner",
+                     "recipient_address":  "GBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                     "order_id":  "P-02"
+                 }
+             ],
+    "network":  "Stellar Testnet"
+}

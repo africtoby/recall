@@ -1,0 +1,74 @@
+name: Recall CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app-workspace
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: recall_ci_disposable
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app-workspace/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:worker
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Exercise fixture and simulated RPC recovery
+        env:
+          RECALL_DATABASE_URL: postgres://postgres:recall_ci_disposable@127.0.0.1:5432/postgres
+        run: |
+          npm run db:demo:init --workspace @recall/web
+          npm run test:demo --workspace @recall/web
+
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app-workspace/contracts/recall
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: cargo fmt --check
+      - run: cargo test --locked
+        env:
+          CARGO_PROFILE_DEV_DEBUG: '0'
+      - name: Build the optimized contract
+        shell: bash
+        run: |
+          version="$(cat stellar-cli-version.txt)"
+          asset="stellar-cli-${version}-x86_64-unknown-linux-gnu.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/stellar/stellar-cli/releases/download/v${version}/${asset}" \
+            --output "$RUNNER_TEMP/$asset"
+          echo "3b63e324c205273d06bced9a629b8b797b39bd160c75badfc261cebf0fcba67b  $RUNNER_TEMP/$asset" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP" stellar
+          "$RUNNER_TEMP/stellar" contract build --locked --out-dir target/wasm32v1-none/release
+          echo "e89324b7f21d57fcc90f73bfc79f52ea33d1fc202d251137f038aaeb40799ae0  target/wasm32v1-none/release/recall.wasm" | sha256sum --check

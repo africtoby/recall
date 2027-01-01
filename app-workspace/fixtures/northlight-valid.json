@@ -1,0 +1,26 @@
+{
+    "cashValue":  false,
+    "rows":  [
+                 {
+                     "amount_xlm":  "20",
+                     "seller_id":  "Venue",
+                     "recipient_address":  "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                     "order_id":  "V-01"
+                 },
+                 {
+                     "amount_xlm":  "50",
+                     "seller_id":  "Partner",
+                     "recipient_address":  "GBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                     "order_id":  "P-02"
+                 },
+                 {
+                     "amount_xlm":  "100",
+                     "seller_id":  "Venue",
+                     "recipient_address":  "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                     "order_id":  "V-03"
+                 }
+             ],
+    "name":  "Northlight Sessions synthetic allocations",
+    "asset":  "XLM",
+    "network":  "Stellar Testnet"
+}

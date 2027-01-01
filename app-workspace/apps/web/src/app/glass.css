@@ -1,0 +1,524 @@
+/* Shared type, surfaces and glass controls for the local and Testnet flows. */
+.rc .workspace,
+.flow-shell {
+  font-family: Host, Arial, sans-serif;
+  font-weight: 445;
+  font-variant-numeric: tabular-nums;
+  --line: #dcdeec;
+  --blue: #3735ca;
+  --ink: #16172a;
+  --white: #fff;
+}
+body:has(.flow-shell),
+.rc:has(.workspace) {
+  background:
+    radial-gradient(ellipse 68% 50% at 95% 12%, #eceeff 0, transparent 85%),
+    #fbfbfe;
+}
+.rc .workspace .task-body {
+  animation: task-arrival 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  min-width: 0;
+}
+@keyframes task-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.rc .workspace .guide h2,
+.flow-shell :is(.claim-card, .flow-heading-row, .flow-empty, .demo-intro) h1 {
+  font:
+    510 clamp(40px, 4.3vw, 65px)/1.06 Host,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.056em;
+}
+.rc .workspace .guide h2 {
+  font-size: 32px;
+}
+.rc .workspace h1 em,
+.rc .workspace .guide em,
+.flow-shell :is(.claim-card, .flow-heading-row, .demo-intro) h1 em {
+  font:
+    italic 400 1.09em/0.99 Instrument,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: #3735ca;
+}
+.rc .workspace .eyeline,
+.flow-shell .flow-kicker {
+  display: block;
+  margin: 0 0 12px;
+  font:
+    550 12px/1.4 var(--font-geist-mono),
+    monospace;
+  color: #3839ae;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.flow-shell .flow-kicker > span {
+  display: none;
+}
+.rc .workspace p,
+.flow-shell .flow-lede {
+  line-height: 1.55;
+  font-size: 17px;
+  letter-spacing: -0.012em;
+}
+.rc .workspace .issue {
+  color: #9f2417;
+}
+.rc .workspace .slip,
+.rc .workspace .guide,
+.flow-shell
+  :is(
+    .flow-panel,
+    .demo-choice,
+    .claim-card,
+    .amount-card,
+    .claim-side-note,
+    .recipient-entry,
+    .ledger-metrics
+  ) {
+  background: linear-gradient(135deg, #ffffffef, #f7f8ffdc);
+  border: 1px solid #dfe1f2;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 white,
+    0 16px 45px -20px #25257022,
+    0 2px 5px #21106304;
+  min-width: 0;
+}
+.rc .workspace .slip,
+.flow-shell :is(.amount-card, .claim-side-note) {
+  background: linear-gradient(140deg, #ebeaffbd, #ffffffed 70%);
+}
+.rc .workspace .slip.collected {
+  background: linear-gradient(140deg, #d7f7eb, #fff 75%);
+  border-color: #cde7df;
+}
+.flow-shell .claim-side-note {
+  padding: 24px;
+}
+.flow-shell :is(.demo-intro, .claim-side-note, .amount-card)::after {
+  content: "";
+  display: block;
+  height: 64px;
+  margin-top: 24px;
+  background: url(/threads.svg) center/100% 100% no-repeat;
+}
+.flow-shell .demo-intro::after {
+  height: 92px;
+}
+.flow-shell .claim-side-mark {
+  color: transparent;
+  background: url(/recall.svg) left center / 36px 36px no-repeat;
+  border: none;
+}
+.flow-shell
+  :is(
+    .flow-step,
+    .flow-nav,
+    .flow-nav a,
+    .source-options p,
+    .aside-note,
+    .claim-side-note small,
+    .claim-network,
+    .asset-badge,
+    .operation-count,
+    .claim-help,
+    .flow-route small,
+    .ledger-mode-note,
+    .setup-steps,
+    .service-state,
+    .file-picker,
+    .source-panel small,
+    .claim-proof-note,
+    .ledger-invariant,
+    .review-copy,
+    .judge-guide,
+    .claim-facts dt,
+    .ledger-metrics span,
+    .ledger-metrics small,
+    .confirm-check,
+    .claim-confirm
+  ) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.flow-shell
+  :is(
+    .amount-card dl div,
+    .amount-card > p:not(.flow-step),
+    .claim-facts dd,
+    .allocation-table td,
+    .claim-card p:not(.flow-kicker),
+    .allocation-table th,
+    .demo-choice > p,
+    .quiet-action,
+    .text-action
+  ) {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.flow-shell :is(.allocation-table th, .address-code, .mono, .operation-proof) {
+  font-size: 12px;
+}
+.flow-shell :is(.quiet-action, .text-action) {
+  min-height: 42px;
+  align-content: center;
+}
+.flow-shell
+  :is(
+    .source-options button,
+    .service-state,
+    .review-summary,
+    .claim-receipt,
+    .aside-note,
+    .judge-guide,
+    .recipient-entry
+  ) {
+  border-radius: 14px;
+}
+.flow-shell :is(.judge-guide, .service-state, .claim-receipt) {
+  background-color: #eeefff;
+  color: #303463;
+}
+.flow-shell .flow-panel h2,
+.flow-shell .demo-choice h2 {
+  font:
+    550 clamp(20px, 2vw, 26px)/1.18 Host,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.flow-shell .claim-card .claim-amount-block strong,
+.flow-shell .amount-card-number > span {
+  font-family: Host, Arial, sans-serif;
+  letter-spacing: -0.055em;
+  font-weight: 530;
+}
+.flow-shell .ledger-metrics {
+  overflow: hidden;
+}
+.flow-shell .flow-content,
+.flow-shell .claim-layout {
+  animation: task-arrival 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rc .workspace .slip strong {
+  font-weight: 510;
+  letter-spacing: -0.048em;
+}
+.rc .workspace .line small {
+  font-weight: 460;
+}
+.rc .workspace label {
+  font-weight: 540;
+}
+.rc .workspace .line {
+  line-height: 1.55;
+}
+.rc .workspace :is(input:not([type="file"]), textarea, select) {
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+  background-color: #ffffffde;
+}
+.rc .workspace :is(input:not([type="file"]), textarea, select):focus-visible {
+  outline: 2px solid #4a4ad7;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px #5252d717;
+}
+.rc .workspace .slip-head {
+  letter-spacing: -0.01em;
+}
+.rc .workspace .engraving {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 16%,
+    #000 85%,
+    transparent
+  );
+}
+/* Specular edges and colored glass over an opaque high-contrast base. */
+.rc .actions button.primary,
+.rc .workspace button.primary,
+.flow-shell .flow-primary,
+.rc .examples .current-example {
+  --glass:
+    radial-gradient(
+      ellipse 59% 89% at var(--light, 30%) -15%,
+      #fff9,
+      transparent 92%
+    ),
+    radial-gradient(ellipse 85% 55% at 67% 115%, #69c2ffad, transparent),
+    linear-gradient(165deg, #615deeed, #3633c8f7 57%, #4437c5f2);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+  color: white;
+  background: var(--glass), #3635ca;
+  border: 1px solid #433edf;
+  box-shadow:
+    inset 0 1.6px 1px #ffffffa3,
+    inset 1px 0 2px #ffffff70,
+    inset -1px -2px 3px #1a116344,
+    inset 0 -1px 1px #ffffffbf,
+    0 5px 16px -5px #3534cc6b,
+    0 1px 2px #30279a21;
+  backdrop-filter: blur(16px) saturate(155%);
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  transition:
+    box-shadow 0.25s,
+    transform 0.3s cubic-bezier(0.18, 0.8, 0.23, 1),
+    filter 0.2s;
+}
+.rc .examples .current-example {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.rc .preview .examples {
+  background: linear-gradient(130deg, #ffffffdf, #f5f7ff99);
+  border: 1px solid #fffe;
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 2px 1px #fff,
+    inset 0 -1px 2px #707acc36,
+    0 4px 16px #19185514;
+}
+.rc .examples button[aria-pressed="true"]:hover {
+  background: transparent;
+}
+.rc .actions .secondary,
+.rc .hero-actions .button-primary {
+  background: linear-gradient(#ffffffcf, #f5f5ff99);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 2px #fff,
+    0 2px 5px #3835770c;
+  border: 1px solid #d5d7eb;
+}
+.rc .actions button.primary:hover:not(:disabled),
+.rc .workspace button.primary:hover:not(:disabled),
+.flow-shell .flow-primary:hover:not(:disabled) {
+  background: var(--glass), #322ead;
+  filter: saturate(1.14);
+  transform: translateY(-1px);
+}
+.rc .actions button.primary:active:not(:disabled),
+.rc .workspace button.primary:active:not(:disabled),
+.flow-shell .flow-primary:active:not(:disabled) {
+  transform: scale(0.975);
+  transition-duration: 90ms;
+}
+.flow-shell .flow-primary:disabled {
+  background: #e2e4ef;
+  color: #51536d;
+  border-color: #d6d9eb;
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  .rc .workspace .task-body {
+    width: 100%;
+  }
+  .rc .workspace .guide h2 {
+    font-size: 25px;
+  }
+  .flow-shell :is(.claim-card, .flow-heading-row, .flow-empty, .demo-intro) h1 {
+    font-size: clamp(36px, 10.4vw, 48px);
+  }
+  .flow-shell .flow-nav,
+  .flow-shell .flow-nav a {
+    font-size: 12px;
+  }
+  .flow-shell .flow-nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .flow-shell .flow-header {
+    gap: 10px;
+  }
+  .flow-shell .demo-intro::after {
+    height: 52px;
+    margin-top: 14px;
+  }
+  .flow-shell .setup-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow-shell .amount-card::after {
+    height: 40px;
+    margin-top: 12px;
+  }
+  .flow-shell
+    :is(
+      .demo-choice,
+      .claim-card,
+      .flow-panel,
+      .amount-card,
+      .claim-side-note
+    ) {
+    border-radius: 18px;
+  }
+  .flow-shell .allocation-table td {
+    font-size: 13px;
+  }
+  .flow-shell .flow-lede,
+  .rc .workspace p {
+    font-size: 16px;
+  }
+  .rc .workspace .slip {
+    border-radius: 18px;
+  }
+  .rc .workspace .engraving {
+    mask-image: linear-gradient(90deg, transparent, #000 30%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc .workspace .task-body,
+  .flow-shell .flow-content,
+  .flow-shell .claim-layout {
+    animation: none;
+  }
+  .rc .actions button.primary,
+  .rc .workspace button.primary,
+  .flow-shell .flow-primary {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+body:has(.flow-shell),
+.rc:has(.workspace) {
+  background-repeat: no-repeat;
+  background-size: 100% 100vh;
+  background-color: #fbfbfe;
+}
+.flow-shell .ledger-metrics > div:first-child {
+  padding-left: 18px;
+}
+.flow-shell .ledger-metrics > div {
+  padding: 16px;
+  min-width: 0;
+}
+.flow-shell .ledger-metrics b {
+  font-size: clamp(23px, 2.2vw, 34px);
+  font-weight: 535;
+}
+.flow-shell .setup-action-bar {
+  background: #eff0ffba;
+  border: 1px solid #dedff2;
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+}
+.flow-shell :is(.claim-side-note b, .recipient-entry h2) {
+  font:
+    540 25px/1.15 Host,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.flow-shell
+  :is(
+    .claim-receipt dd,
+    .operation-row b,
+    .recipient-entry li b,
+    .source-option b,
+    .setup-action-bar b
+  ) {
+  font-size: 14px;
+}
+.flow-shell
+  :is(
+    .claim-state,
+    .flow-status-pill,
+    .claim-network,
+    .flow-nav span,
+    .allocation-status,
+    .asset-badge,
+    .operation-count
+  ) {
+  border-radius: 8px;
+  line-height: 1.4;
+}
+.flow-shell
+  :is(
+    .flow-status-pill,
+    .claim-state,
+    .flow-nav span,
+    .claim-amount-block .claim-network
+  ) {
+  background: #ecedfe;
+  color: #35377e;
+}
+.flow-shell .claim-side-mark {
+  border-radius: 0;
+  width: 36px;
+  height: 36px;
+}
+.flow-shell
+  :is(.file-picker input, .quiet-action, .review-summary, .ledger-invariant) {
+  border-radius: 12px;
+}
+.flow-shell
+  :is(
+    .aside-note p,
+    .flow-step span,
+    .claim-receipt dt,
+    .allocation-table caption,
+    .claim-side-note p,
+    .setup-action-bar small
+  ) {
+  color: #555a70;
+}
+.flow-shell .flow-nav span {
+  white-space: normal;
+}
+.flow-shell .ledger-footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .flow-shell .flow-header {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .flow-shell .flow-nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+  .flow-shell .ledger-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flow-shell .ledger-metrics > div {
+    padding: 12px 16px;
+  }
+  .flow-shell .ledger-metrics > div:nth-child(2) {
+    border-right: none;
+  }
+  .flow-shell .allocation-table td,
+  .flow-shell .allocation-table th {
+    overflow-wrap: anywhere;
+  }
+  .flow-shell .file-picker input {
+    max-width: 100%;
+  }
+  .flow-shell .setup-steps li {
+    font-size: 12px;
+  }
+  .flow-shell .panel-heading {
+    flex-wrap: wrap;
+  }
+  .flow-shell .source-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow-shell .claim-receipt dd {
+    overflow-wrap: anywhere;
+  }
+  .flow-shell .claim-amount-block .claim-network {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "recall-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/domain"
+  ],
+  "scripts": {
+    "demo": "node scripts/build-public.mjs && node tests/mail-local.mjs --serve",
+    "test:worker": "node scripts/build-public.mjs && node tests/mail-check.mjs && node tests/organizer-check.mjs && node tests/campaign-check.mjs",
+    "dev": "npm run dev --workspace @recall/web",
+    "build": "npm run build --workspace @recall/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace @recall/domain",
+    "testnet:smoke": "node scripts/testnet-smoke.mjs",
+    "build:recipient": "node scripts/build-recipient.mjs"
+  },
+  "devDependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "esbuild": "^0.28.2"
+  },
+  "overrides": {
+    "@stellar/stellar-sdk": {
+      "axios": "1.23.0"
+    }
+  }
+}
