@@ -139,7 +139,7 @@ npm run build
 
 The Worker checks cover code replay, expiry, session isolation, wallet challenges, unauthorized campaign imports and reconciliation. They use controlled data. [CI](.github/workflows/ci.yml) also checks the PostgreSQL fixture and the settlement contract.
 
-For Rust, use the [pinned toolchain](app-workspace/rust-toolchain.toml) and Stellar CLI 30.1.0. Run `cargo test --locked` in [contracts/recall](app-workspace/contracts/recall). Run `stellar contract build --locked` in each contract directory.
+For Rust, use the [pinned toolchain](app-workspace/rust-toolchain.toml) and Stellar CLI 30.1.0. Run `cargo test --locked` in [contracts/recall](app-workspace/contracts/recall). From each contract directory on Linux or WSL, run `CARGO_TARGET_DIR=target/wasm-build stellar contract build --locked --out-dir target/wasm32v1-none/release`. This keeps the compiler output separate from the optimized Wasm.
 
 ## Pilot limits
 

@@ -70,5 +70,6 @@ jobs:
             --output "$RUNNER_TEMP/$asset"
           echo "3b63e324c205273d06bced9a629b8b797b39bd160c75badfc261cebf0fcba67b  $RUNNER_TEMP/$asset" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP" stellar
-          "$RUNNER_TEMP/stellar" contract build --locked --out-dir target/wasm32v1-none/release
+          # Keep Cargo output separate from the optimized artifact destination.
+          CARGO_TARGET_DIR="$RUNNER_TEMP/recall-wasm" "$RUNNER_TEMP/stellar" contract build --locked --out-dir target/wasm32v1-none/release
           echo "e89324b7f21d57fcc90f73bfc79f52ea33d1fc202d251137f038aaeb40799ae0  target/wasm32v1-none/release/recall.wasm" | sha256sum --check
