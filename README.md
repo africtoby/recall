@@ -7,6 +7,7 @@ Refunds, reimbursements and other group payouts on Stellar Testnet.
 [![Recall splits a funded 420 XLM into individual claims of 120, 200 and 100 XLM](docs/judges/recall-payouts.png)](https://recall-payouts.glowingbook256.chatgpt.site/)
 
 [![Recall CI](https://github.com/africtoby/recall/actions/workflows/ci.yml/badge.svg)](https://github.com/africtoby/recall/actions/workflows/ci.yml)
+[![Watch the two-minute demo on YouTube](https://img.shields.io/badge/YouTube-2_min_demo-D62020?style=flat&logo=youtube&logoColor=white&labelColor=171831)](https://www.youtube.com/watch?v=tbQLy1V_ico)
 [![Live demo](https://img.shields.io/badge/open-Recall-544aff?style=flat&labelColor=171831)](https://recall-payouts.glowingbook256.chatgpt.site/)
 [![Organizer](https://img.shields.io/badge/organizer-dashboard-2d65c4?style=flat&labelColor=171831)](https://recall-payouts.glowingbook256.chatgpt.site/organizer)
 [![Stellar Testnet receipt](https://img.shields.io/badge/Stellar-Testnet-f1be49?style=flat&labelColor=171831)](#follow-one-payout)
@@ -23,6 +24,8 @@ Each person can claim only the amount assigned to them. If the team used their e
 > Built for Stellar Hacks: Full Orbit. Testnet XLM has no cash value. Use fictional records and disposable Testnet accounts.
 
 ## Try it
+
+[Watch the two-minute demo on YouTube](https://www.youtube.com/watch?v=tbQLy1V_ico). See how an organizer funds three payouts and how a recipient claims by email and wallet. The animated example ends with receipts from a separate Stellar Testnet run.
 
 | What you have | What to try | What to look for |
 | --- | --- | --- |
