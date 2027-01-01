@@ -1,15 +1,26 @@
-# Recall
+<div align="center">
+
+<h1>Recall</h1>
+
+Fund one list on Stellar. Let each person find and claim their share.
+
+[![Recall landing page with a 420 XLM illustrative flight payout split three ways](docs/judges/landing-1440.png)](https://recall-payouts.glowingbook256.chatgpt.site/)
+
+[![Recall CI](https://github.com/africtoby/recall/actions/workflows/ci.yml/badge.svg)](https://github.com/africtoby/recall/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/open-Recall-544aff?style=flat&labelColor=171831)](https://recall-payouts.glowingbook256.chatgpt.site/)
+[![Organizer](https://img.shields.io/badge/organizer-dashboard-2d65c4?style=flat&labelColor=171831)](https://recall-payouts.glowingbook256.chatgpt.site/organizer)
+[![Stellar Testnet receipt](https://img.shields.io/badge/Stellar-Testnet-f1be49?style=flat&labelColor=171831)](#follow-one-payout)
+[![MIT license](https://img.shields.io/badge/license-MIT-21856d?style=flat&labelColor=171831)](LICENSE)
+
+[How to run](#how-to-run) · [Contracts](#what-the-contracts-do) · [Tests](#tests) · [Pilot limits](#pilot-limits)
+
+</div>
 
 A passenger can book a flight without a crypto wallet. With Recall, the airline can set aside compensation using the email address the passenger already gave them.
 
-[Open Recall](https://recall-payouts.glowingbook256.chatgpt.site/) · [Organizer dashboard](https://recall-payouts.glowingbook256.chatgpt.site/organizer) · [Verify a payout](#follow-one-payout) · [How to run](#how-to-run) · [Tests](#tests)
+The passenger verifies that address to see what they’re owed. They only need a wallet when they collect. Meanwhile, the organizer can track payments and see exactly how much is left.
 
-The organizer funds one list on Stellar. Each person can check what they’re owed before connecting a wallet, then claim their share once. The organizer can see which payments went through and how much remains.
-
-**Stellar Hacks: Full Orbit · Stellar Testnet · MIT**
-Testnet XLM has no cash value. Use fictional records and disposable Testnet accounts.
-
-[![Recall landing page with a 420 XLM illustrative flight payout split three ways](docs/judges/landing-1440.png)](https://recall-payouts.glowingbook256.chatgpt.site/)
+> Built for Stellar Hacks: Full Orbit. Testnet XLM has no cash value. Use fictional records and disposable Testnet accounts.
 
 ## Try it
 
